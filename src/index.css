@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme CSS Variables */
+:root {
+  /* Light mode (default) */
+  --background: #FFFFFF;
+  --card-bg: #F4F4F5;
+  --elevated: #E4E4E7;
+  --foreground: #18181B;
+  --foreground-muted: #52525B;
+  --foreground-disabled: #A1A1AA;
+  --border: #E4E4E7;
+  
+  /* Brand colors (customizable) */
+  --brand-primary: #E8A87C;
+  --brand-secondary: #D4AF37;
+  --brand-tertiary: #7BC5AE;
+}
+
+.dark {
+  /* Dark mode */
+  --background: #18181B;
+  --card-bg: #27272A;
+  --elevated: #3F3F46;
+  --foreground: #E4E4E7;
+  --foreground-muted: #A1A1AA;
+  --foreground-disabled: #71717A;
+  --border: #3F3F46;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif);
+  font-size: var(--font-scale, 16px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading, var(--font-body, sans-serif));
+}
+
+/* BlockNote Editor Styling */
+.blocknote-wrapper {
+  min-height: 450px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.bn-container {
+  background: var(--card-bg) !important;
+  color: var(--foreground) !important;
+  border-radius: 0.75rem;
+  min-height: 450px;
+}
+
+.bn-editor {
+  background: var(--card-bg) !important;
+  padding: 2rem 3rem !important;
+  font-size: 1rem;
+  line-height: 1.75;
+  min-height: 450px;
+}
+
+/* Make the editor feel more like a document */
+.bn-block-outer {
+  margin-bottom: 0.5rem;
+}
+
+/* Style headings nicely */
+.bn-block-content[data-content-type="heading"] h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1rem 0;
+  color: var(--foreground);
+}
+
+.bn-block-content[data-content-type="heading"] h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0.875rem 0;
+  color: var(--foreground);
+}
+
+.bn-block-content[data-content-type="heading"] h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.75rem 0;
+  color: var(--foreground);
+}
+
+/* Better paragraph spacing */
+.bn-block-content[data-content-type="paragraph"] {
+  margin: 0.5rem 0;
+  color: var(--foreground);
+}
+
+/* Image styling */
+.bn-block-content[data-content-type="image"] {
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.bn-block-content[data-content-type="image"] img {
+  border-radius: 0.5rem;
+  max-width: 100%;
+  height: auto;
+}
+
+/* List styling */
+.bn-block-content ul,
+.bn-block-content ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+  color: var(--foreground);
+}
+
+.bn-block-content li {
+  margin: 0.25rem 0;
+}
+
+/* Dark mode specific */
+.dark .bn-container {
+  background: var(--card-bg) !important;
+}
+
+.dark .bn-editor {
+  background: var(--card-bg) !important;
+  color: var(--foreground) !important;
+}
+
+.dark .bn-block-content {
+  color: var(--foreground) !important;
+}
+
+.dark .bn-inline-content {
+  color: var(--foreground) !important;
+}
+
+/* BlockNote placeholder */
+.dark .ProseMirror-placeholder::before {
+  color: var(--foreground-muted) !important;
+}
+
+/* Formatting toolbar - make it obvious */
+.bn-formatting-toolbar {
+  background: var(--elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Slash menu - make it friendly */
+.bn-slash-menu {
+  background: var(--elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.bn-slash-menu-item {
+  color: var(--foreground) !important;
+}
+
+.bn-slash-menu-item:hover {
+  background: var(--brand-primary) !important;
+  color: var(--background) !important;
+}
+
+/* Side menu - the + button */
+.bn-side-menu {
+  color: var(--foreground-muted) !important;
+  opacity: 0.4;
+  transition: all 0.2s;
+  background: var(--elevated) !important;
+  border-radius: 0.25rem !important;
+  padding: 0.25rem !important;
+}
+
+.bn-side-menu:hover {
+  color: var(--brand-primary) !important;
+  opacity: 1;
+  background: var(--brand-primary) !important;
+  color: white !important;
+  transform: scale(1.1);
+}
+
+/* Drag handle - six dots to drag blocks */
+.bn-drag-handle {
+  color: var(--foreground-muted) !important;
+  opacity: 0.4;
+  transition: all 0.2s;
+  cursor: grab !important;
+  background: var(--elevated) !important;
+  border-radius: 0.25rem !important;
+  padding: 0.25rem !important;
+}
+
+.bn-drag-handle:hover {
+  color: var(--brand-primary) !important;
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.bn-drag-handle:active {
+  cursor: grabbing !important;
+  color: var(--brand-primary) !important;
+  opacity: 1;
+}
+
+/* Make the side menu more visible on hover */
+.bn-block-outer:hover .bn-side-menu,
+.bn-block-outer:hover .bn-drag-handle {
+  opacity: 0.8;
+}
+
+.bn-block-outer:hover .bn-drag-handle {
+  opacity: 1;
+}
+
+/* Visual feedback when dragging */
+.bn-block-outer.bn-block-dragging {
+  opacity: 0.5;
+  background: var(--brand-primary) !important;
+  background-opacity: 0.1;
+  border-radius: 0.5rem;
+}
+
+/* Drop target indicator */
+.bn-block-drop-target {
+  background: var(--brand-primary) !important;
+  opacity: 0.2;
+  height: 3px;
+  margin: 0.5rem 0;
+  border-radius: 2px;
+}
+
+/* Table/Column Styling */
+.bn-block-content[data-content-type="table"] {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.bn-block-content[data-content-type="table"] table {
+  border-collapse: collapse;
+  width: 100%;
+  background: transparent;
+}
+
+.bn-block-content[data-content-type="table"] th,
+.bn-block-content[data-content-type="table"] td {
+  padding: 1rem 1.5rem;
+  vertical-align: top;
+  background: transparent;
+  border: none;
+}
+
+/* Optional: Add subtle borders for traditional table mode */
+.bn-block-content[data-content-type="table"].with-borders table {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.bn-block-content[data-content-type="table"].with-borders th,
+.bn-block-content[data-content-type="table"].with-borders td {
+  border: 1px solid var(--border);
+}
+
+.bn-block-content[data-content-type="table"].with-borders th {
+  background: var(--elevated);
+  font-weight: 600;
+}
+
+/* Nested blocks in table cells */
+.bn-block-content[data-content-type="table"] td .bn-block-content[data-content-type="image"] {
+  margin: 0;
+  width: 100%;
+}
+
+.bn-block-content[data-content-type="table"] td .bn-block-content[data-content-type="image"] img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bn-block-content[data-content-type="table"] td .bn-block-content[data-content-type="paragraph"] {
+  margin: 0.5rem 0;
+}
+
+/* Mobile responsive - stack columns */
+@media (max-width: 768px) {
+  .bn-block-content[data-content-type="table"] table,
+  .bn-block-content[data-content-type="table"] tbody,
+  .bn-block-content[data-content-type="table"] tr {
+    display: block;
+    width: 100%;
+  }
+  
+  .bn-block-content[data-content-type="table"] td {
+    display: block;
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+  
+  .bn-block-content[data-content-type="table"] td:last-child {
+    border-bottom: none;
+  }
+}
+
+/* 2 Column Grid Helper */
+.columns-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 1rem 0;
+}
+
+.columns-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+@media (max-width: 768px) {
+  .columns-2,
+  .columns-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Position the controls better */
+.bn-side-menu-button {
+  background: var(--elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.375rem !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.bn-side-menu-button:hover {
+  background: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+  color: var(--background) !important;
+}
+
